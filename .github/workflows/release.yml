@@ -156,7 +156,7 @@ jobs:
         uses: cachix/install-nix-action@382a9ed9481c7c1f94f68b72ef105b3417c73877 # v32.1.0
 
       - name: Setup Cachix cache
-        uses: cachix/cachix-action@38b082610b782e7e93e209c35fd730d399dee866 # v17
+        uses: cachix/cachix-action@982fc1dcbd6f7b2fc2fffb14df5755bd482f4a1d # v18.0.0
         with:
           name: nixos-nixfmt
           authToken: ${{ secrets.CACHIX_AUTH_TOKEN }}
@@ -220,7 +220,7 @@ jobs:
         uses: cachix/install-nix-action@382a9ed9481c7c1f94f68b72ef105b3417c73877 # v32.1.0
 
       - name: Setup Cachix cache
-        uses: cachix/cachix-action@5f2d7c5294214f71b873db4b969586b980625e71 # v17
+        uses: cachix/cachix-action@38b082610b782e7e93e209c35fd730d399dee866 # v17
         with:
           name: nixos-nixfmt
           authToken: ${{ secrets.CACHIX_AUTH_TOKEN }}
