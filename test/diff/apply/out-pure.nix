@@ -5,10 +5,8 @@
   )
   # Function call with comment
   (mapAttrsToStringsSep "\n" mkSection attrsOfAttrs)
-  (
-    # Function call with comment
-    mapAttrsToStringsSep "\n" mkSection attrsOfAttrs
-  )
+  # Function call with comment
+  (mapAttrsToStringsSep "\n" mkSection attrsOfAttrs)
 
   # Same song again, but within function application
 

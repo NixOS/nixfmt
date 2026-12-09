@@ -161,8 +161,7 @@
 
   # Trailing comment after multiline string must not break idempotency
   "
-"
-  # c
+" # c
   t
 
   # Trailing comment after multiline string, next item indented differently

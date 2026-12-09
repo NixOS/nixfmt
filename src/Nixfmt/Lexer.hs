@@ -244,17 +244,10 @@ isTrailing (PTBlockComment False [_]) = True
 isTrailing (PTFormatDirective _ _) = True
 isTrailing _ = False
 
-convertTrivia :: [ParseTrivium] -> Pos -> Parser (Maybe TrailingComment, Trivia)
-convertTrivia pts nextCol =
+convertTrivia :: [ParseTrivium] -> Parser (Maybe TrailingComment, Trivia)
+convertTrivia pts =
   let (trailing, leading) = span isTrailing pts
-  in case (trailing, leading) of
-       -- Special case: if the trailing comment visually forms a block with the start of the following line,
-       -- then treat it like part of those comments instead of a distinct trailing comment.
-       -- This happens especially often after `{` or `[` tokens, where the comment of the first item
-       -- starts on the same line ase the opening token.
-       ([PTLineComment _ pos], (PTNewlines 1) : (PTLineComment _ pos') : _) | pos == pos' -> (,) Nothing <$> convertLeadingM pts
-       ([PTLineComment _ pos], [PTNewlines 1]) | pos == nextCol -> (,) Nothing <$> convertLeadingM pts
-       _ -> (,) (convertTrailing trailing) <$> convertLeadingM leading
+  in (,) (convertTrailing trailing) <$> convertLeadingM leading
 
 trivia :: Parser [ParseTrivium]
 trivia = many $ hidden $ languageAnnotation <|> formatDirective <|> lineComment <|> blockComment <|> newlines
@@ -274,9 +267,7 @@ lexeme p = do
   SourcePos{Text.Megaparsec.sourceLine = line} <- getSourcePos
   token <- preLexeme p
   parsedTrivia <- trivia
-  -- This is the position of the next lexeme after the currently parsed one
-  SourcePos{sourceColumn = col} <- getSourcePos
-  (trailing, nextLeading) <- convertTrivia parsedTrivia col
+  (trailing, nextLeading) <- convertTrivia parsedTrivia
   pushTrivia nextLeading
   pure $!
     Ann
