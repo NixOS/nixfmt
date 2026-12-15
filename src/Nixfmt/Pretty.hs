@@ -96,6 +96,10 @@ isLangAnnotation _ = False
 firstTokenLine :: (LanguageElement a) => a -> Pos
 firstTokenLine = snd . mapFirstToken' (\a -> (a, sourceLine a))
 
+-- | Get the source line of the last token in a language element
+lastTokenLine :: (LanguageElement a) => a -> Pos
+lastTokenLine = snd . mapLastToken' (\a -> (a, sourceLine a))
+
 instance Pretty TrailingComment where
   pretty (TrailingComment c) =
     hardspace <> trailingComment ("# " <> c) <> hardline
@@ -585,6 +589,7 @@ prettyOp forceFirstTermWide operation op =
 
       sep
         | isPipe op, _ : _ <- drop 3 (flatten Nothing operation) = hardline
+        | isPipe op, hasLineBreak operation = hardline
         | otherwise = line
 
       -- Called on every operand except the first one (a.k.a. RHS)
@@ -609,6 +614,13 @@ prettyOp forceFirstTermWide operation op =
     isPipe (Ann{value = TPipeForward}) = True
     isPipe (Ann{value = TPipeBackward}) = True
     isPipe _ = False
+    -- Only check breaks between operands
+    hasLineBreak (Operation left op' right)
+      | op' == op =
+          lastTokenLine left /= firstTokenLine right
+            || hasLineBreak left
+            || hasLineBreak right
+    hasLineBreak _ = False
 
 prettyWith :: Bool -> Expression -> Doc
 -- absorb the body
