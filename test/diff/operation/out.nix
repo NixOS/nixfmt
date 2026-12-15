@@ -280,6 +280,15 @@
 
   # Single pipe: stays on one line if it fits
   (a |> b)
+  # Single pipe on multiple lines stays multi-line
+  (
+    a
+    |> b
+  )
+  (
+    a
+    |> b
+  )
   # Single pipe that doesn't fit on one line: expands
   (
     a
@@ -288,6 +297,12 @@
 
   # Chain of 2 pipes stays on one line if it fits
   (a |> b |> c)
+  # Chain of 2 pipes on multiple lines stays multi-line
+  (
+    a
+    |> b
+    |> c
+  )
 
   # Chain of 3+ pipes always expands
   (
@@ -313,6 +328,10 @@
   {
     foo = a |> b;
     bar = a |> b |> c;
+    baz =
+      a
+      |> b;
+    qux = a |> b;
     pipeExample =
       1
       |> (n: n + 1)
@@ -330,6 +349,11 @@
 
   # Backward pipes
   (c <| b <| a)
+  (
+    c
+    <| b
+    <| a
+  )
 
   # Pipes with absorbable terms (sets, lists)
   (a |> f |> g { })
@@ -368,7 +392,11 @@
 
   # Pipes with extra whitespace (should be normalized)
   (a |> b)
-  (a |> b |> c)
+  (
+    a
+    |> b
+    |> c
+  )
 
   # Pipes with comments in various positions
   (
@@ -383,6 +411,9 @@
     |> b
     |> c
   )
+
+  # Multi-line operand with inline pipe still collapses
+  (a b |> c)
 
   # Member checks and chained presence checks
 
