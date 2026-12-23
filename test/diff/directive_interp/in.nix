@@ -140,6 +140,16 @@ text";
   # This MUST be formatted
   afterSelector   =   6;
 
+  # The trailing comment and t are aligned. Formatting must not duplicate
+  # the comment outside the disabled region on each pass.
+  alignedTrailingComment = "${
+/*nixfmt:disable*/
+    7
+  }
+x" # c
+   t;
+/*nixfmt:enable*/
+
   # Two self-contained regions in different interpolations of one string:
   # the string is not cut and is reindented normally
   twoRegions = ''

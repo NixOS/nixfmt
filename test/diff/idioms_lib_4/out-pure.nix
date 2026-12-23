@@ -823,14 +823,12 @@ rec {
   # This should revert the job done by config.guess from the gcc compiler.
   mkSystemFromSkeleton =
     {
-      cpu,
-      # Optional, but fallback too complex for here.
+      cpu, # Optional, but fallback too complex for here.
       # Inferred below instead.
       vendor ?
         assert false;
         null,
-      kernel,
-      # Also inferred below
+      kernel, # Also inferred below
       abi ?
         assert false;
         null,
