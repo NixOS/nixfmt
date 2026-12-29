@@ -41,7 +41,7 @@ jobs:
           body-includes: Nixpkgs diff
 
       - name: Create or update comment
-        uses: peter-evans/create-or-update-comment@e8674b075228eee787fea43ef493e45ece1004c9 # v5.0.0
+        uses: peter-evans/create-or-update-comment@ee1792e7f5fa94c6de14b15cce9615664734c35d # v5.0.1
         id: couc
         with:
           comment-id: ${{ steps.fc.outputs.comment-id }}
@@ -78,7 +78,7 @@ jobs:
           MACHINE_USER: ${{ vars.MACHINE_USER }}
 
       - name: Create or update comment
-        uses: peter-evans/create-or-update-comment@e8674b075228eee787fea43ef493e45ece1004c9 # v5.0.0
+        uses: peter-evans/create-or-update-comment@ee1792e7f5fa94c6de14b15cce9615664734c35d # v5.0.1
         with:
           comment-id: ${{ steps.couc.outputs.comment-id }}
           issue-number: ${{ github.event.pull_request.number }}
